@@ -1,0 +1,122 @@
+[
+  {
+    "id": "q01_python_mutable_default",
+    "category": "python",
+    "prompt": "What does this Python snippet print? Reply with ONLY the exact output list.\ndef f(x, acc=[]):\n    acc.append(x)\n    return acc\nf(1)\nprint(f(2))",
+    "expected_any": ["[1, 2]", "[1,2]"]
+  },
+  {
+    "id": "q02_big_o_binary_search",
+    "category": "algorithms",
+    "prompt": "What is the worst-case time complexity of binary search on a sorted array of n elements? Reply with ONLY the Big-O notation.",
+    "expected_any": ["o(log n)", "o(log(n))", "o(log2 n)"]
+  },
+  {
+    "id": "q03_http_async_accepted",
+    "category": "fastapi_http",
+    "prompt": "Which 3-digit HTTP status code indicates a request has been accepted for asynchronous background processing, even though processing has not completed? Reply with ONLY the 3-digit number.",
+    "expected_any": ["202"]
+  },
+  {
+    "id": "q04_postgres_pgvector_cosine_op",
+    "category": "postgres",
+    "prompt": "In PostgreSQL pgvector, which 3-character SQL operator computes cosine distance between two vector columns (as opposed to <-> for L2 distance)? Reply with ONLY the operator.",
+    "expected_any": ["<=>"]
+  },
+  {
+    "id": "q05_security_timing_attack",
+    "category": "security",
+    "prompt": "Which function in Python's standard 'secrets' or 'hmac' module compares two strings or byte sequences in constant time to prevent timing attacks? Reply with ONLY the function name.",
+    "expected_any": ["compare_digest"]
+  },
+  {
+    "id": "q06_sql_count_null",
+    "category": "sql",
+    "prompt": "Table t has 4 rows with column v values: 10, NULL, 20, NULL. What integer does SELECT COUNT(v) FROM t; return? Reply with ONLY the integer.",
+    "expected_any": ["2"]
+  },
+  {
+    "id": "q07_python_generator_sum",
+    "category": "python",
+    "prompt": "Evaluate this Python expression and reply with ONLY the integer result: sum(x * x for x in range(1, 6) if x % 2 == 1)",
+    "expected_any": ["35"]
+  },
+  {
+    "id": "q08_docker_disable_network",
+    "category": "sandboxing",
+    "prompt": "In 'docker run', what flag and value completely disables container networking (only loopback inside the container)? Reply with ONLY the flag and value, e.g. --flag value.",
+    "expected_any": ["--network none", "--network=none", "--net none", "--net=none"]
+  },
+  {
+    "id": "q09_security_yaml_deserialization",
+    "category": "security",
+    "prompt": "In PyYAML, which safe loading function should replace yaml.load(data) when parsing untrusted YAML to prevent arbitrary code execution? Reply with ONLY the function name.",
+    "expected_any": ["safe_load"]
+  },
+  {
+    "id": "q10_python_dict_key_override",
+    "category": "python",
+    "prompt": "In Python, True == 1 and hash(True) == hash(1). What is len({1: 'a', True: 'b', 1.0: 'c'})? Reply with ONLY the integer.",
+    "expected_any": ["1"]
+  },
+  {
+    "id": "q11_redis_blocking_fifo_pop",
+    "category": "queues",
+    "prompt": "If a producer pushes jobs to the tail of a Redis list with RPUSH, which blocking Redis command pops from the head of that list in FIFO order? Reply with ONLY the command name.",
+    "expected_any": ["blpop"]
+  },
+  {
+    "id": "q12_git_uncommitted_preserve",
+    "category": "git",
+    "prompt": "Which Git subcommand temporarily shelves uncommitted working-directory changes so you can switch branches without committing them? Reply with ONLY 'git <subcommand>'.",
+    "expected_any": ["git stash"]
+  },
+  {
+    "id": "q13_sql_filter_grouped_aggregates",
+    "category": "sql",
+    "prompt": "In SQL, which clause filters groups AFTER GROUP BY aggregation (unlike WHERE, which filters rows before grouping)? Reply with ONLY the SQL keyword.",
+    "expected_any": ["having"]
+  },
+  {
+    "id": "q14_python_asyncio_gather",
+    "category": "python_async",
+    "prompt": "Three async coroutines each call await asyncio.sleep(1). If run concurrently with await asyncio.gather(c1(), c2(), c3()), approximately how many seconds total does it take (1 or 3)? Reply with ONLY the digit.",
+    "expected_any": ["1"]
+  },
+  {
+    "id": "q15_llm_vram_weights_math",
+    "category": "llm_systems",
+    "prompt": "An 8-billion-parameter model stored in 16-bit floating point (2 bytes per parameter) needs approximately how many gigabytes (decimal GB, 1e9 bytes) just for weights? Reply with ONLY the integer.",
+    "expected_any": ["16"]
+  },
+  {
+    "id": "q16_http_sse_mime_type",
+    "category": "fastapi_http",
+    "prompt": "What exact HTTP Content-Type MIME string is required for Server-Sent Events (SSE)? Reply with ONLY the MIME type.",
+    "expected_any": ["text/event-stream"]
+  },
+  {
+    "id": "q17_algorithms_graph_shortest_path",
+    "category": "algorithms",
+    "prompt": "Which classic breadth-first traversal algorithm finds the shortest path in an unweighted graph in O(V + E) time (BFS or DFS)? Reply with ONLY the 3-letter acronym.",
+    "expected_any": ["bfs"]
+  },
+  {
+    "id": "q18_security_sql_injection_fix",
+    "category": "security",
+    "prompt": "What standard database query technique binds user input separately from SQL syntax to prevent SQL injection (two words, e.g. 'parameterized queries' or 'prepared statements')?",
+    "expected_any": ["parameterized", "prepared statement", "bound parameter"]
+  },
+  {
+    "id": "q19_python_slice_reversal",
+    "category": "python",
+    "prompt": "What string does 'codedesk'[1:5][::-1] evaluate to in Python? Reply with ONLY the 4-character string.",
+    "expected_any": ["dedo"]
+  },
+  {
+    "id": "q20_postgres_acid_mvcc",
+    "category": "postgres",
+    "prompt": "What 4-letter acronym names PostgreSQL's concurrency model where readers do not block writers and writers do not block readers via row version snapshots?",
+    "expected_any": ["mvcc"]
+  }
+]
