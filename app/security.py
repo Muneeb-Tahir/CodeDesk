@@ -267,7 +267,10 @@ def parse_and_validate_findings(
 
     normalized_findings: list[SecurityFinding] = []
     for item in parsed.findings:
-        norm_file = item.file.replace("\\", "/").lstrip("./")
+        norm_file = item.file.replace("\\", "/")
+        while norm_file.startswith("./"):
+            norm_file = norm_file[2:]
+        norm_file = norm_file.lstrip("/")
         if norm_file != expected_file:
             raise ValueError(
                 f"Finding file '{item.file}' does not match scanned file '{expected_file}'"

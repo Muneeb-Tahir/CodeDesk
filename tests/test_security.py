@@ -124,6 +124,37 @@ def test_parse_and_validate_findings_rejects_invalid_payloads(bad_raw: str):
         )
 
 
+def test_parse_and_validate_findings_preserves_dot_directory_paths():
+    payload = json.dumps(
+        {
+            "findings": [
+                {
+                    "file": ".github/workflows/ci.yml",
+                    "line": 12,
+                    "severity": "low",
+                    "explanation": "Workflow uses an unpinned action tag instead of a commit SHA.",
+                    "fix": "Pin GitHub Actions to full commit SHAs.",
+                },
+                {
+                    "file": "./.github/workflows/ci.yml",
+                    "line": 15,
+                    "severity": "low",
+                    "explanation": "Hardcoded test password should stay clearly scoped to CI only.",
+                    "fix": "Confirm CI credentials are never reused outside ephemeral test services.",
+                },
+            ]
+        }
+    )
+    findings = security.parse_and_validate_findings(
+        payload,
+        expected_file=".github/workflows/ci.yml",
+        min_line=1,
+        max_line=60,
+    )
+    assert len(findings) == 2
+    assert all(f.file == ".github/workflows/ci.yml" for f in findings)
+
+
 def test_scan_window_retries_on_invalid_output_and_succeeds(
     monkeypatch: pytest.MonkeyPatch,
 ):
